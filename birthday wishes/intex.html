@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Suriya - Premium Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #a91d22; 
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .screen {
+            display: none;
+            width: 100%;
+            max-width: 480px;
+            padding: 30px;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* SCREEN 1: 8-DIGIT PASSCODE SCREEN */
+        .polaroid-frame {
+            background: #fff;
+            padding: 15px 15px 35px 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transform: rotate(-3deg);
+            margin-bottom: 25px;
+            width: 190px;
+            border-radius: 2px;
+        }
+        .polaroid-frame img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border: 1px solid #ddd;
+        }
+        .polaroid-frame p {
+            color: #333;
+            font-family: 'Georgia', serif;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .passcode-title {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            color: #fce7f3;
+        }
+        .dots-container {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin-bottom: 25px;
+            width: 240px;
+        }
+        .dot {
+            width: 14px;
+            height: 14px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+        .dot.filled {
+            background: #fff;
+            box-shadow: 0 0 8px #fff;
+        }
+
+        .keypad-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            width: 260px;
+        }
+        .key-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.1);
+            color: #fff;
+            font-size: 1.4rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .key-btn:active {
+            background: #fff;
+            color: #a91d22;
+            transform: scale(0.92);
+        }
+
+        /* SCREEN 2: DYNAMIC LOADER */
+        .loader-title {
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: 4px;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+        .progress-box {
+            width: 80%;
+            background: rgba(255,255,255,0.2);
+            height: 6px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: #fff;
+            box-shadow: 0 0 10px #fff;
+            transition: width 0.1s linear;
+        }
+
+        /* SCREEN 3: ENVELOPE INTERACTION */
+        .envelope-wrapper {
+            cursor: pointer;
+            position: relative;
+            margin-top: 30px;
+            transition: transform 0.3s;
+        }
+        .envelope-wrapper:hover {
+            transform: scale(1.05);
+        }
+        .envelope-icon {
+            font-size: 120px;
+            color: #fff;
+            text-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        /* SCREEN 4: PORTAL GREETINGS & MOSAIC */
+        .main-portal {
+            background: #fffdf9; 
+            color: #2c1617;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            width: 95%;
+            max-width: 500px;
+        }
+        .portal-header {
+            font-family: 'Georgia', serif;
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #a91d22;
+            margin-bottom: 20px;
+            border-bottom: 2px dashed #e2e8f0;
+            padding-bottom: 10px;
+        }
+        .letter-content {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            text-align: left;
+            margin-bottom: 25px;
+            color: #4a5568;
+        }
+
+        /* Photo Mosaic Grid System */
+        .photo-mosaic {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        .mosaic-item {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 2px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+        .mosaic-item.wide {
+            grid-column: span 2;
+            height: 180px;
+        }
+
+        .action-next-btn {
+            background: #a91d22;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(169,29,34,0.3);
+            text-transform: uppercase;
+        }
+
+        /* SCREEN 5: CAKE CANDLE WISH ENGINE */
+        .cake-box {
+            font-size: 90px;
+            position: relative;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite ease-in-out;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .candle-flame {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            animation: flicker 0.3s infinite alternate;
+        }
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); opacity: 0.9; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(2deg); opacity: 1; }
+        }
+        .blow-instruction {
+            font-size: 1.5rem;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            margin-bottom: 30px;
+            color: #fce7f3;
+        }
+
+        #celebrationCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="celebrationCanvas"></canvas>
+
+    <div class="screen active" id="screenLock">
+        <div class="polaroid-frame">
+            <img src="suriya1.jpg" alt="Suriya Profile" onerror="this.src='https://via.placeholder.com/200/ffffff/a91d22?text=SURIYA+1'">
+            <p>Birthday Boy ✨</p>
+        </div>
+        <h2 class="passcode-title">Enter Passcode to Unlock</h2>
+        <div class="dots-container">
+            <div class="dot" id="dot0"></div>
+            <div class="dot" id="dot1"></div>
+            <div class="dot" id="dot2"></div>
+            <div class="dot" id="dot3"></div>
+            <div class="dot" id="dot4"></div>
+            <div class="dot" id="dot5"></div>
+            <div class="dot" id="dot6"></div>
+            <div class="dot" id="dot7"></div>
+        </div>
+        <div class="keypad-grid">
+            <button class="key-btn" onclick="pressKey(1)">1</button>
+            <button class="key-btn" onclick="pressKey(2)">2</button>
+            <button class="key-btn" onclick="pressKey(3)">3</button>
+            <button class="key-btn" onclick="pressKey(4)">4</button>
+            <button class="key-btn" onclick="pressKey(5)">5</button>
+            <button class="key-btn" onclick="pressKey(6)">6</button>
+            <button class="key-btn" onclick="pressKey(7)">7</button>
+            <button class="key-btn" onclick="pressKey(8)">8</button>
+            <button class="key-btn" onclick="pressKey(9)">9</button>
+            <button class="key-btn" onclick="clearKeys()">C</button>
+            <button class="key-btn" onclick="pressKey(0)">0</button>
+            <button class="key-btn" style="font-size: 1rem; font-weight: normal;">#</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screenLoader">
+        <div class="loader-title" id="dateCounter">00 / 00 / 0000</div>
+        <p style="color: #fce7f3; font-size: 1.1rem; letter-spacing: 1px;">Loading Birthday Surprise...</p>
+        <div class="progress-box">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="screen" id="screenEnvelope">
+        <h2 style="font-family: 'Georgia', serif; font-size: 2.2rem; margin-bottom: 10px;">You Have Mail! 📩</h2>
+        <p style="color: #fce7f3; margin-bottom: 30px;">Click the envelope to open your letter</p>
+        <div class="envelope-wrapper" onclick="openEnvelope()">
+            <div class="envelope-icon">✉️</div>
+        </div>
+    </div>
+
+    <div class="screen" id="screenMain">
+        <div class="main-portal">
+            <div class="portal-header">Happy Birthday, Suriya! 🎂</div>
+            
+            <p class="letter-content">
+                To the most absolute mass and incredible person, wishing you a birthday that scales beyond bounds! May your journey be packed with consecutive blocks of success, endless loops of happiness, and high-speed growth across every track you explore. Keep shining and rocking like a boss! 🔥
+            </p>
+
+            <div class="photo-mosaic">
+                <img src="suriya2.jpg" class="mosaic-item" alt="Moment 1" onerror="this.src='https://via.placeholder.com/150/a91d22/ffffff?text=Suriya+2'">
+                <img src="suriya3.jpg" class="mosaic-item" alt="Moment 2" onerror="this.src='https://via.placeholder.com/150/a91d22/ffffff?text=Suriya+3'">
+                <img src="suriya4.jpg" class="mosaic-item wide" alt="Moment 3" onerror="this.src='https://via.placeholder.com/300/a91d22/ffffff?text=Suriya+4+Wide'">
+            </div>
+
+            <button class="action-next-btn" onclick="goToCakeScreen()">Next Surprise ➡️</button>
+        </div>
+    </div>
+
+    <div class="screen" id="screenCake">
+        <div class="cake-box">
+            <div class="candle-flame" id="candleFlame">🎂</div>
+        </div>
+        <h2 class="blow-instruction" id="cakeInstruction">Click the button to blow out the candle and make a wish!</h2>
+        <button class="action-next-btn" style="background:#fff; color:#a91d22;" onclick="blowCandle()">Make a Wish ✨</button>
+    </div>
+
+    <script>
+        // PASSWORD CHANGED TO 21062006
+        const TARGET_PASSCODE = "21062006"; 
+        let currentInput = "";
+
+        function switchScreen(fromId, toId) {
+            document.getElementById(fromId).classList.remove('active');
+            document.getElementById(toId).classList.add('active');
+        }
+
+        function pressKey(num) {
+            if (currentInput.length < 8) {
+                currentInput += num;
+                updateDots();
+                
+                if (currentInput.length === 8) {
+                    setTimeout(verifyPasscode, 300);
+                }
+            }
+        }
+
+        function clearKeys() {
+            currentInput = "";
+            updateDots();
+        }
+
+        function updateDots() {
+            for (let k = 0; k < 8; k++) {
+                const dot = document.getElementById(`dot${k}`);
+                if (k < currentInput.length) {
+                    dot.classList.add('filled');
+                } else {
+                    dot.classList.remove('filled');
+                }
+            }
+        }
+
+        function verifyPasscode() {
+            if (currentInput === TARGET_PASSCODE) {
+                switchScreen('screenLock', 'screenLoader');
+                startLoadingSequence();
+            } else {
+                alert("Wrong Passcode! Try again.");
+                clearKeys();
+            }
+        }
+
+        function startLoadingSequence() {
+            const dateCounter = document.getElementById('dateCounter');
+            const progressBar = document.getElementById('progressBar');
+            
+            let day = 0;
+            let progress = 0;
+            
+            const countInterval = setInterval(() => {
+                day += 1;
+                if (day <= 21) {
+                    let paddedDay = day < 10 ? "0" + day : day;
+                    dateCounter.innerText = `${paddedDay} / 06 / 2006`;
+                }
+                
+                progress += 2.5;
+                progressBar.style.width = `${progress}%`;
+                
+                if (progress >= 100) {
+                    clearInterval(countInterval);
+                    setTimeout(() => {
+                        switchScreen('screenLoader', 'screenEnvelope');
+                    }, 400);
+                }
+            }, 50);
+        }
+
+        function openEnvelope() { switchScreen('screenEnvelope', 'screenMain'); }
+        function goToCakeScreen() { switchScreen('screenMain', 'screenCake'); }
+
+        function blowCandle() {
+            document.getElementById('candleFlame').innerText = "🍰"; 
+            document.getElementById('cakeInstruction').innerText = "Happy Birthday Suriya! Keep Rocking! 🎉";
+            initConfetti();
+        }
+
+        // CONFETTI MECHANISM
+        const canvas = document.getElementById('celebrationCanvas');
+        const ctx = canvas.getContext('2d');
+        let activeConfetti = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class ConfettiPiece {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * -canvas.height;
+                const colors = ['#f43f5e', '#38bdf8', '#facc15', '#4ade80', '#c084fc', '#ffffff'];
+                this.color = colors[Math.floor(Math.random() * colors.length)];
+                this.size = Math.random() * 8 + 6;
+                this.speedY = Math.random() * 4 + 3;
+                this.speedX = (Math.random() - 0.5) * 2;
+                this.rotation = Math.random() * 360;
+                this.rotationSpeed = Math.random() * 4 - 2;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX;
+                this.rotation += this.rotationSpeed;
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation * Math.PI / 180);
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+        }
+
+        function initConfetti() {
+            for (let n = 0; n < 120; n++) {
+                activeConfetti.push(new ConfettiPiece());
+            }
+            runCelebrationEngine();
+        }
+
+        function runCelebrationEngine() {
+            if (activeConfetti.length > 0) {
+                requestAnimationFrame(runCelebrationEngine);
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                activeConfetti.forEach((piece, index) => {
+                    piece.update();
+                    piece.draw();
+                    if (piece.y > canvas.height) { activeConfetti.splice(index, 1); }
+                });
+            }
+        }
+    </script>
+</body>
+</html>
